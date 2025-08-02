@@ -1,0 +1,80 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #1e2a78;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+}
+
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  margin-right: 20px;
+}
+
+.navbar-title {
+  font-size: 20px;
+  font-weight: 600;
+  flex-grow: 1;
+}
+
+.admin-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 5px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.admin-section:hover {
+  opacity: 0.85;
+}
+
+.admin-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background-color: #fff;
+  color: #333;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  width: 160px;
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.dropdown-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f4ff;
+}
+.navbar-title {
+  font-size: 20px;
+  font-weight: 600;
+  flex-grow: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.navbar-title:hover {
+  color: #dce3ff;
+}

@@ -1,0 +1,48 @@
+.settings-container {
+  max-width: 600px;
+  margin: 100px auto;
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.settings-container h2 {
+  margin-bottom: 30px;
+  font-size: 24px;
+  color: #1e2a78;
+}
+
+.setting-section {
+  margin-bottom: 20px;
+}
+
+.setting-section label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.setting-section input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.settings-btn {
+  background-color: #1e2a78;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.settings-btn:hover {
+  background-color: #2a3e91;
+}

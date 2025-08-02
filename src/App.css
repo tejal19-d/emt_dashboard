@@ -1,38 +1,51 @@
-.App {
-  text-align: center;
+.app {
+  display: flex;
+  height: 100vh;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.sidebar {
+  width: 220px;
+  background-color: #1e2a78;
+  color: white;
+  padding: 20px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  transition: transform 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.sidebar.closed {
+  transform: translateX(-100%);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.content-area {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  transition: margin-left 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.content-area.sidebar-open {
+  margin-left: 220px; /* 👈 Pushes content aside */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.content-area.sidebar-closed {
+  margin-left: 0;
+}
+
+.scrollable-content {
+  margin-top: 70px; /* for navbar */
+  padding: 20px;
+  overflow-y: auto;
+  height: calc(100vh - 70px);
+  background-color: #f4f7fb;
+  box-sizing: border-box;
+}
+
+/* 👇 NEW: Wrap form inside to ensure spacing is maintained */
+.content-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
 }

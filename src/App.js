@@ -1,24 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState } from "react";
+import Sidebar from "./components/Sidebar";
+import Navbar from "./components/Navbar";
+import PatientForm from "./components/PatientForm";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import Login from "./pages/Login";
 
 function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <BrowserRouter>
+  <div className="app">
+    <Sidebar isOpen={sidebarOpen} />
+
+    <div className={`content-area ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
+      <Navbar toggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+
+      <div className="scrollable-content">
+        <div className="content-wrapper"> {/* 👈 ADD THIS */}
+          <Routes>
+            <Route path="/" element={<PatientForm />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </div>
+      </div>
     </div>
+  </div>
+</BrowserRouter>
+
   );
 }
 
