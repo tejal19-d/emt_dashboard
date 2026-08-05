@@ -1,70 +1,118 @@
-# Getting Started with Create React App
+# EMT Patient Monitoring Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clean, minimal, and responsive clinical React frontend dashboard designed for emergency medical technicians (EMTs) and clinical staff to log, track, and monitor patient demographics, medical history, and detailed neurological examinations.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+### 1. Hospital Unit & Location Information
+* Logs clinical context including **Country, State, City, Hospital Name, and Specialty**.
+* Dedicated selection for patient ward placement: **ICU (Intensive Care Unit), HDU (High Dependency Unit), and General Ward** alongside the designated **Bed Number**.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 2. Patient Demographics
+* Fields for **Full Name, Age, Gender, Contact Number, and Address**.
+* Clinical identifier tracking with **UHID (Unique Health ID) and IPD (In-Patient Department) Numbers**.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 3. Medical History & Comorbidities
+* Toggles to log patient comorbidities.
+* Quick selection cards for common clinical conditions: **HTN (Hypertension), DM (Diabetes Mellitus), CAD (Coronary Artery Disease), BA (Bronchial Asthma), and Thyroid Disorders**, with a custom text override option for other pre-existing conditions.
 
-### `npm test`
+### 4. Glasgow Coma Scale (GCS) Calculator
+* Select-menus for **Eye Opening (E1-4), Verbal Response (V1-5), and Motor Response (M1-6)**.
+* **Auto-calculates total GCS score** (from 3 to 15) instantly on selection.
+* Color-coded clinical warnings classify head injury severity in real-time:
+  * 🔴 **Severe Brain Injury / Comatose (GCS 3–8)**
+  * 🟠 **Moderate Brain Injury (GCS 9–12)**
+  * 🟢 **Mild Brain Injury / Normal (GCS 13–15)**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 5. Detailed Neurological Examinations
+* **Level of Consciousness**: Toggle for Conscious vs. Unconscious.
+* **Pupil Assessments**: Symmetrical or asymmetrical pupil sizing visualizers (**Constricted, Normal, Middilated, Dilated**) and reaction to light (Yes/No) checked separately for Left and Right eyes.
+* **Motor Deficit Analysis**: Toggling "No" on limb movement reveals conditional selectors to document the affected side (Left, Right, Bilateral) and neurological conditions: **Hemiplagia, Hemiparesis, Paraplegia, Paraparesis, Monoplagia, or Monoparesis**.
+* **Motor Power Grid**: Detailed muscle strength dropdowns mapped to the **Medical Research Council (MRC) Scale** (from `0/5` to `5/5`) across Left/Right Upper and Lower extremities.
+* **Deep Tendon Reflexes (DTRs)**: Grading selectors (`-`, `+`, `++`, `+++`, `++++`) for **Biceps, Triceps, Supinator, Knee (Patellar), and Ankle (Achilles)** reflexes.
+* **Plantar Response**: Left and Right plantar flexion checks with choices for **Flexor** (normal) and **Extensor** (abnormal Babinski sign).
 
-### `npm run build`
+### 6. Patients Database View
+* Searchable and filterable listing of clinical records saved locally.
+* Real-time query matching by Name, UHID, or IPD number.
+* Filter tags to isolate ICU, HDU, or General Ward records.
+* Interactive **Clinical Chart** view displaying the complete diagnostic history of the selected patient.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📂 Folder Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+emt_dashboard/
+├── build/                 # Production compiled assets
+├── public/                # Static assets and entry HTML
+│   ├── favicon.ico
+│   └── index.html
+├── src/
+│   ├── assets/            # Project media assets
+│   │   └── logo.jpg       # EMT Logo Image
+│   ├── components/        # Reusable global layout elements
+│   │   ├── Navbar.jsx     # Header navigation panel (responsive offset)
+│   │   ├── Navbar.css
+│   │   ├── Sidebar.jsx    # Menu navigation with dynamic anchors
+│   │   └── Sidebar.css
+│   ├── pages/             # Core page view components
+│   │   ├── Dashboard.jsx  # Main view (Patient form, list, and details)
+│   │   ├── Dashboard.css
+│   │   ├── Login.jsx      # Admin login template
+│   │   ├── Login.css
+│   │   ├── Profile.jsx    # User settings
+│   │   ├── Profile.css
+│   │   ├── Settings.jsx
+│   │   └── Settings.css
+│   ├── App.js             # Navigation routes and layout wrappers
+│   ├── App.css
+│   ├── index.js           # Virtual DOM entrypoint
+│   └── index.css          # Core design tokens
+├── package.json
+└── README.md
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 💻 Tech Stack
+* **Core**: React (v19)
+* **Styling**: Modern Vanilla CSS (Light theme, minimal layouts, responsive flexgrids)
+* **Icons**: React Icons (Fa library)
+* **Routing**: React Router Dom (v7)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🛠️ How to Run Locally
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 1. Prerequisites
+Ensure you have [Node.js (v20+)](https://nodejs.org/) and NPM installed on your machine.
 
-## Learn More
+### 2. Installation
+Clone the repository and install all dependencies:
+```bash
+# Navigate to the project folder
+cd emt_dashboard
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Install required packages
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 3. Run Development Server
+Start the local server at `http://localhost:3000`:
+```bash
+npm start
+```
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 4. Create Production Build
+Build the optimized application bundle inside the `build/` directory:
+```bash
+npm run build
+```
+You can serve the built production directory using:
+```bash
+npm install -g serve
+serve -s build
+```
