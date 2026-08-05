@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/emt_dashboard/static/css/main.7390c5d8.css",
+    "main.js": "/emt_dashboard/static/js/main.d50c6a04.js",
+    "static/js/453.3d5af295.chunk.js": "/emt_dashboard/static/js/453.3d5af295.chunk.js",
+    "static/media/logo.jpg": "/emt_dashboard/static/media/logo.e01d6c16ce203ae8eb03.jpg",
+    "index.html": "/emt_dashboard/index.html",
+    "main.7390c5d8.css.map": "/emt_dashboard/static/css/main.7390c5d8.css.map",
+    "main.d50c6a04.js.map": "/emt_dashboard/static/js/main.d50c6a04.js.map",
+    "453.3d5af295.chunk.js.map": "/emt_dashboard/static/js/453.3d5af295.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7390c5d8.css",
+    "static/js/main.d50c6a04.js"
+  ]
+}
