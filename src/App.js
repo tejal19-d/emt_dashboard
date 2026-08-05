@@ -12,7 +12,7 @@ function App() {
   const [activeTab, setActiveTab] = useState("form"); // "form" or "database"
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
       <div className="app">
         <Sidebar 
           isOpen={sidebarOpen} 
